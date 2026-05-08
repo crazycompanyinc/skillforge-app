@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillForge — Cursos Online con IA | Aprende y Consigue Empleo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fefefe;--bg2:#f8f7f5;--bg3:#f0eeea;--surface:#ffffff;
+  --accent:#6366f1;--accent-h:#818cf8;--accent-d:#4338ca;--accent-g:rgba(99,102,241,0.1);
+  --warm:#f59e0b;--success:#10b981;
+  --t1:#1e1b4b;--t2:#5b5b73;--t3:#9494a8;
+  --border:rgba(30,27,75,0.06);--border-a:rgba(99,102,241,0.15);
+  --font:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',monospace;
+  --shadow-sm:0 1px 3px rgba(30,27,75,0.04),0 1px 2px rgba(30,27,75,0.02);
+  --shadow-md:0 4px 16px rgba(30,27,75,0.06),0 2px 4px rgba(30,27,75,0.03);
+  --shadow-lg:0 12px 40px rgba(30,27,75,0.08),0 4px 8px rgba(30,27,75,0.04);
+  --glow:0 0 40px rgba(99,102,241,0.1);
+  --r-sm:6px;--r-md:10px;--r-lg:16px;--r-xl:24px;
+}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--t1);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{overflow-x:hidden;line-height:1.65}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:96px 0}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:300;letter-spacing:-0.03em;line-height:1.15;margin-bottom:16px}
+.section-sub{font-size:1.125rem;color:var(--t2);max-width:560px;line-height:1.65;letter-spacing:0.01em}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(99,102,241,0.08);color:var(--accent);border-radius:9999px;padding:4px 12px;font-size:0.75rem;font-weight:600;letter-spacing:0.02em}
+.badge-warm{background:rgba(245,158,11,0.1);color:#d97706}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 32px;border-radius:var(--r-md);font-weight:600;font-size:1rem;cursor:pointer;border:none;transition:all 0.3s ease;font-family:var(--font)}
+.btn-primary{background:linear-gradient(135deg,#6366f1 0%,#818cf8 100%);color:#fff;box-shadow:0 4px 20px rgba(99,102,241,0.25)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(99,102,241,0.35)}
+.btn-secondary{background:rgba(99,102,241,0.06);color:var(--accent);border:1px solid rgba(99,102,241,0.12)}
+.btn-secondary:hover{background:rgba(99,102,241,0.1)}
+.btn-dark{background:#1e1b4b;color:#fff}
+.card{background:#ffffff;border:1px solid var(--border);border-radius:var(--r-lg);padding:28px;transition:all 0.3s ease;box-shadow:var(--shadow-sm)}
+.card:hover{box-shadow:var(--shadow-md);border-color:var(--border-a)}
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 0;background:rgba(254,254,254,0.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.25rem;letter-spacing:-0.02em}
+.logo-icon{width:32px;height:32px;background:linear-gradient(135deg,#6366f1,#a78bfa);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:0.875rem;color:#fff}
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{font-size:0.875rem;font-weight:500;color:var(--t2);transition:color 0.2s;letter-spacing:0.01em}
+.nav-links a:hover{color:var(--t1)}
+.hero{padding:140px 0 96px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(99,102,241,0.05) 0%,transparent 60%);z-index:-1}
+.hero-content{text-align:center;max-width:760px;margin:0 auto;padding:0 24px}
+.hero h1{font-size:clamp(2.5rem,5vw,3.5rem);font-weight:200;letter-spacing:-0.04em;line-height:1.1;margin-bottom:24px}
+.hero h1 strong{font-weight:600}
+.hero h1 .gradient{background:linear-gradient(135deg,#6366f1 0%,#a78bfa 50%,#c084fc 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:1.125rem;color:var(--t2);max-width:520px;margin:0 auto 40px;letter-spacing:0.01em}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width:900px){.courses-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.courses-grid{grid-template-columns:1fr}}
+.course-card{overflow:hidden;padding:0}
+.course-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:var(--bg2)}
+.course-body{padding:24px}
+.course-body h3{font-size:1.1rem;font-weight:600;margin-bottom:6px}
+.course-body p{color:var(--t2);font-size:0.875rem;line-height:1.5;margin-bottom:12px}
+.course-meta{display:flex;gap:12px;font-size:0.75rem;color:var(--t3)}
+.course-meta span{display:flex;align-items:center;gap:4px}
+.method-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:48px}
+@media(max-width:768px){.method-steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.method-steps{grid-template-columns:1fr}}
+.step{text-align:center}
+.step-icon{width:56px;height:56px;border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 16px;background:rgba(99,102,241,0.06)}
+.step h3{font-size:1rem;font-weight:600;margin-bottom:6px}
+.step p{color:var(--t2);font-size:0.875rem;line-height:1.5}
+.dashboard-preview{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-xl);padding:28px;margin-top:48px;box-shadow:var(--shadow-lg)}
+.dashboard-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.dashboard-header h3{font-size:1rem;font-weight:600}
+.progress-section{margin-bottom:20px}
+.progress-label{display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:6px}
+.progress-label span:first-child{font-weight:500;color:var(--t1)}
+.progress-label span:last-child{color:var(--t3);font-family:var(--mono)}
+.progress-bar{height:4px;background:rgba(99,102,241,0.1);border-radius:9999px;overflow:hidden}
+.progress-fill{height:100%;border-radius:9999px;background:linear-gradient(90deg,#6366f1,#a78bfa);transition:width 1s ease}
+.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width-width:500px){.lesson-list{grid-template-columns:1fr}}
+.lesson-item{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--r-sm);font-size:0.8rem;background:var(--bg2)}
+.lesson-item.done{color:var(--success)}
+.lesson-item.current{color:var(--accent);font-weight:500;background:rgba(99,102,241,0.06)}
+.dark-section{background:linear-gradient(180deg,#1e1b4b 0%,#312e81 100%);color:#fff}
+.dark-section .section-title{color:#fff;font-weight:200}
+.dark-section .section-sub{color:rgba(255,255,255,0.6)}
+.dark-section .btn-primary{box-shadow:0 4px 20px rgba(99,102,241,0.4)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media(max-width-width:768px){.pricing-grid{grid-template-columns:1fr}}
+.price-card{text-align:center;position:relative}
+.price-card.popular{border-color:var(--accent);box-shadow:var(--glow)}
+.popular-tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:0.65rem;font-weight:700;padding:4px 12px;border-radius:9999px;text-transform:uppercase;letter-spacing:0.05em}
+.price-amount{font-family:var(--mono);font-size:2.5rem;font-weight:500;color:var(--t1);margin:16px 0 8px}
+.price-amount span{font-size:0.875rem;color:var(--t3);font-weight:400}
+.price-features{list-style:none;margin:20px 0;text-align:left}
+.price-features li{padding:6px 0;color:var(--t2);font-size:0.875rem;display:flex;align-items:center;gap:8px;letter-spacing:0.01em}
+.price-features li::before{content:"✓";color:var(--success);font-weight:700;font-size:0.75rem}
+.guarantee-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,158,11,0.1);color:#d97706;border:1px solid rgba(245,158,11,0.2);border-radius:var(--r-md);padding:12px 20px;font-size:0.875rem;font-weight:600;margin-top:32px}
+.faq{max-width:700px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;padding:18px 0;background:none;border:none;color:var(--t1);font-size:1rem;font-weight:500;font-family:var(--font);cursor:pointer;display:flex;justify-content:space-between;align-items:center;text-align:left}
+.faq-q::after{content:"+";font-size:1.125rem;color:var(--t3);transition:transform 0.3s}
+.faq-q.active::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.3s ease;color:var(--t2);font-size:0.9375rem;line-height:1.65;letter-spacing:0.01em}
+.faq-a.open{padding-bottom:18px}
+.footer{border-top:1px solid var(--border);padding:40px 0;font-size:0.8rem;color:var(--t3)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:768px){.section{padding:64px 0}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">⚡</div>
+      SkillForge
+    </a>
+    <ul class="nav-links">
+      <li><a href="#courses">Cursos</a></li>
+      <li><a href="#method">Método</a></li>
+      <li><a href="#pricing">Precios</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#" class="btn btn-primary" style="padding:8px 20px;font-size:0.875rem">Empezar</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="badge" style="margin-bottom:20px">🎓 Garantía de empleo</div>
+    <h1>Aprende. Crece.<br><span class="gradient">Consigue empleo.</span></h1>
+    <p>Cursos online con mentoría IA, rutas personalizadas y proyectos reales. El 95% de nuestros graduados consigue empleo en 6 meses.</p>
+    <div class="hero-ctas">
+      <a href="#pricing" class="btn btn-primary">Ver Cursos →</a>
+      <a href="#method" class="btn btn-secondary">Conocer el Método</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="courses" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal">
+      <span class="badge">Cursos</span>
+      <h2 class="section-title">Elige tu especialidad</h2>
+      <p class="section-sub">6 rutas de aprendizaje diseñadas con la industria.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#6366f1,#818cf8)">💻</div>
+        <div class="course-body">
+          <h3>Full Stack Developer</h3>
+          <p>React, Node.js, TypeScript, bases de datos y deploy.</p>
+          <div class="course-meta"><span>📅 6 meses</span><span>📊 200h</span><span>⭐ 4.9</span></div>
+        </div>
+      </div>
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#10b981,#34d399)">📊</div>
+        <div class="course-body">
+          <h3>Data Science</h3>
+          <p>Python, ML, estadística, visualización y deep learning.</p>
+          <div class="course-meta"><span>📅 8 meses</span><span>📊 300h</span><span>⭐ 4.8</span></div>
+        </div>
+      </div>
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#f59e0b,#fbbf24)">🤖</div>
+        <div class="course-body">
+          <h3>AI / Machine Learning</h3>
+          <p>Redes neuronales, NLP, computer vision y MLOps.</p>
+          <div class="course-meta"><span>📅 10 meses</span><span>📊 400h</span><span>⭐ 4.9</span></div>
+        </div>
+      </div>
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#ef4444,#f87171)">⚙️</div>
+        <div class="course-body">
+          <h3>DevOps Engineer</h3>
+          <p>Docker, Kubernetes, CI/CD, AWS y Terraform.</p>
+          <div class="course-meta"><span>📅 6 meses</span><span>📊 250h</span><span>⭐ 4.7</span></div>
+        </div>
+      </div>
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#8b5cf6,#a78bfa)">🔒</div>
+        <div class="course-body">
+          <h3>Cybersecurity</h3>
+          <p>Pentesting, seguridad cloud, compliance y forense.</p>
+          <div class="course-meta"><span>📅 8 meses</span><span>📊 300h</span><span>⭐ 4.8</span></div>
+        </div>
+      </div>
+      <div class="card course-card reveal">
+        <div class="course-img" style="background:linear-gradient(135deg,#06b6d4,#22d3ee)">☁️</div>
+        <div class="course-body">
+          <h3>Cloud Architect</h3>
+          <p>AWS, Azure, GCP, arquitectura serverless y microservicios.</p>
+          <div class="course-meta"><span>📅 8 meses</span><span>📊 320h</span><span>⭐ 4.9</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="container">
+    <div class="reveal">
+      <span class="badge">Metodología</span>
+      <h2 class="section-title">Un método probado</h2>
+      <p class="section-sub">4 pasos hacia tu nueva carrera tech.</p>
+    </div>
+    <div class="method-steps">
+      <div class="step reveal">
+        <div class="step-icon">🧪</div>
+        <h3>1. Evaluación IA</h3>
+        <p>Analizamos tu perfil y diseñamos tu ruta personalizada.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-icon">🗺️</div>
+        <h3>2. Ruta a medida</h3>
+        <p>Plan de estudios adaptado a tu nivel y objetivos.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-icon">🏗️</div>
+        <h3>3. Proyectos reales</h3>
+        <p>Construye un portfolio con proyectos de la industria.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-icon">💼</div>
+        <h3>4. Empleo</h3>
+        <p>Mentoría de carrera, prep de entrevistas y bolsa de trabajo.</p>
+      </div>
+    </div>
+
+    <div class="dashboard-preview reveal">
+      <div class="dashboard-header">
+        <h3>📈 Tu dashboard de aprendizaje</h3>
+        <span style="font-size:0.75rem;color:var(--t3)">Semana 12 de 24</span>
+      </div>
+      <div class="progress-section">
+        <div class="progress-label"><span>Full Stack Developer</span><span>58%</span></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:58%"></div></div>
+      </div>
+      <div class="lesson-list">
+        <div class="lesson-item done">✅ React Hooks Avanzados</div>
+        <div class="lesson-item done">✅ TypeScript Generics</div>
+        <div class="lesson-item current">📖 Node.js + Express</div>
+        <div class="lesson-item">⬜ PostgreSQL</div>
+        <div class="lesson-item">⬜ Docker + Deploy</div>
+        <div class="lesson-item">⬜ Proyecto Final</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark-section">
+  <div class="container" style="text-align:center">
+    <div class="reveal">
+      <h2 class="section-title">95% de empleabilidad</h2>
+      <p class="section-sub" style="margin:0 auto;color:rgba(255,255,255,0.6)">Nuestros graduados trabajan en las mejores empresas tech.</p>
+      <div style="display:flex;justify-content:center;gap:48px;margin-top:48px;flex-wrap:wrap">
+        <div><div style="font-family:var(--mono);font-size:2rem;font-weight:500;color:#fff">50K+</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.5)">Graduados</div></div>
+        <div><div style="font-family:var(--mono);font-size:2rem;font-weight:500;color:#fff">95%</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.5)">Empleabilidad</div></div>
+        <div><div style="font-family:var(--mono);font-size:2rem;font-weight:500;color:#fff">€45K</div><div style="font-size:0.8rem;color:rgba(255,255,255,0.5)">Salario medio</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" style="background:var(--bg2)">
+  <div class="container">
+    <div class="reveal" style="text-align:center">
+      <span class="badge">Precios</span>
+      <h2 class="section-title">Invierte en tu futuro</h2>
+      <p class="section-sub" style="margin:0 auto">Planes flexibles. Garantía de empleo en Bootcamp.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="card price-card reveal">
+        <h3 style="font-size:1.1rem;font-weight:600">Self-Paced</h3>
+        <p style="color:var(--t3);font-size:0.875rem">A tu ritmo</p>
+        <div class="price-amount">€29<span>/mes</span></div>
+        <ul class="price-features">
+          <li>Acceso a todos los cursos</li>
+          <li>Proyectos guiados</li>
+          <li>Comunidad Discord</li>
+          <li>Certificado</li>
+        </ul>
+        <a href="#" class="btn btn-secondary" style="width:100%">Empezar</a>
+      </div>
+      <div class="card price-card popular reveal">
+        <div class="popular-tag">Garantía Empleo</div>
+        <h3 style="font-size:1.1rem;font-weight:600">Bootcamp</h3>
+        <p style="color:var(--t3);font-size:0.875rem">Inmersión total</p>
+        <div class="price-amount">€79<span>/mes</span></div>
+        <ul class="price-features">
+          <li>Todo de Self-Paced</li>
+          <li>Mentoría IA 24/7</li>
+          <li>Sesiones 1:1 semanales</li>
+          <li>Bolsa de empleo</li>
+          <li>Garantía de empleo</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%">Elegir Bootcamp</a>
+      </div>
+      <div class="card price-card reveal">
+        <h3 style="font-size:1.1rem;font-weight:600">Enterprise</h3>
+        <p style="color:var(--t3);font-size:0.875rem">Para equipos</p>
+        <div class="price-amount">Custom</div>
+        <ul class="price-features">
+          <li>Todo de Bootcamp</li>
+          <li>Rutas personalizadas</li>
+          <li>Dashboard de equipo</li>
+          <li>Account manager</li>
+          <li>SLA garantizado</li>
+        </ul>
+        <a href="#" class="btn btn-dark" style="width:100%">Contactar</a>
+      </div>
+    </div>
+    <div style="text-align:center">
+      <div class="guarantee-badge reveal">🛡️ Garantía de empleo o devolvemos tu dinero — Plan Bootcamp</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:48px">
+      <span class="badge">FAQ</span>
+      <h2 class="section-title">Preguntas frecuentes</h2>
+    </div>
+    <div class="faq">
+      <div class="faq-item reveal"><button class="faq-q">¿Qué es la garantía de empleo?</button><div class="faq-a">Si completas el Bootcamp y no consigues empleo en 6 meses, te devolvemos el 100% del dinero. Sin letra pequeña.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Necesito experiencia previa?</button><div class="faq-a">No. Nuestras rutas empiezan desde cero. La IA adapta el contenido a tu nivel actual.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Cómo funciona la mentoría IA?</button><div class="faq-a">Tutor IA disponible 24/7 que resuelve dudas, revisa código y te guía. Complementado con sesiones humanas semanales en Bootcamp.</div></div>
+      <div class="faq-item reveal"><button class="faq-q">¿Los certificados tienen valor?</button><div class="faq-a">Sí. Nuestros certificados son reconocidos por +200 empresas tech. Más importante: tu portfolio de proyectos habla por ti.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--bg2)">
+  <div class="container">
+    <div class="card reveal" style="text-align:center;padding:72px 40px;background:linear-gradient(135deg,rgba(99,102,241,0.04) 0%,rgba(167,139,250,0.03) 100%);border-color:rgba(99,102,241,0.1)">
+      <h2 class="section-title" style="font-size:clamp(1.5rem,3vw,2rem)">Tu empieza tu nueva carrera hoy</h2>
+      <p class="section-sub" style="margin:0 auto 32px">50,000+ graduados ya dieron el salto. ¿El siguiente eres tú?</p>
+      <a href="#" class="btn btn-primary">Empezar Ahora →</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div style="font-weight:700">⚡ SkillForge</div>
+      <div style="display:flex;gap:20px"><a href="#">Blog</a><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Contacto</a></div>
+      <div>© 2026 SkillForge</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+reveals.forEach(r => observer.observe(r));
+
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    const ans = btn.nextElementSibling;
+    ans.classList.toggle('open');
+    ans.style.maxHeight = ans.classList.contains('open') ? ans.scrollHeight + 'px' : '0';
+  });
+});
+
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Animate progress bars
+const progressBars = document.querySelectorAll('.progress-fill');
+const progressObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const bar = e.target;
+      const width = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.width = width; }, 300);
+    }
+  });
+}, { threshold: 0.5 });
+progressBars.forEach(b => progressObserver.observe(b));
+</script>
+</body>
+</html>
